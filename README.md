@@ -21,7 +21,9 @@ Bilingual portfolio of **exploratory data analysis** and **introductory ML** pro
 | [`datasets/games.csv`](datasets/games.csv) | [Yandex Practicum S3](https://code.s3.yandex.net/datasets/games.csv) |
 | [`datasets/users_behavior.csv`](datasets/users_behavior.csv) | [Yandex Practicum S3](https://code.s3.yandex.net/datasets/users_behavior.csv) |
 
-Notebooks load `datasets/` locally, then fall back to the S3 URLs if files are missing.
+Notebooks search for `datasets/` from the current working directory upward, then fall back to the S3 URLs. This works from the repo root and from a project folder.
+
+These CSV files are educational datasets published for Yandex Practicum exercises and mirrored at `code.s3.yandex.net`. They are stored here so the notebooks can be reproduced. Redistribution terms follow the original publisher; this repository does not claim ownership of the raw data.
 
 ## How to run
 
@@ -30,15 +32,20 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
+# from the repository root
 jupyter notebook projects/01-video-game-sales-eda/video-game-sales-eda.ipynb
 jupyter notebook projects/02-mobile-plan-recommendation/mobile-plan-recommendation.ipynb
 ```
 
-Or execute from the repo root:
+Execute from the repo root:
 
 ```bash
+jupyter nbconvert --execute --to notebook --inplace projects/01-video-game-sales-eda/video-game-sales-eda.ipynb
 jupyter nbconvert --execute --to notebook --inplace projects/02-mobile-plan-recommendation/mobile-plan-recommendation.ipynb
+python -m pytest tests
 ```
+
+In Google Colab, clone the repository or rely on the S3 fallback inside `resolve_data_path`.
 
 ## Portfolio roadmap (two repos)
 
@@ -65,7 +72,7 @@ jupyter nbconvert --execute --to notebook --inplace projects/02-mobile-plan-reco
 
 ## Данные и запуск
 
-См. раздел **Data** и **How to run** выше; структура `datasets/` + `requirements.txt`.
+Ноутбуки ищут `datasets/` вверх от текущей папки, затем используют S3. CSV — учебные датасеты Практикума; они лежат в репозитории для воспроизводимости, права на исходные данные остаются у публикатора. Запуск и тесты — в разделе **How to run**.
 
 ## Дальнейшие шаги
 
